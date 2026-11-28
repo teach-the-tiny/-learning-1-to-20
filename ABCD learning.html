@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ABCD Capital Letters</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;background:#eaf2ff;color:#17365d;touch-action:manipulation}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{flex:none;background:#2b5aa8;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:1.4vmin 2.5vmin;font-weight:bold;font-size:clamp(14px,3.6vmin,26px)}
+header span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home{display:inline-flex;align-items:center;gap:.5em;background:#fff;color:#2b5aa8;text-decoration:none;font:inherit;font-weight:bold;border-radius:1.2vmin;padding:.7vmin 2vmin;min-height:5.5vmin;box-shadow:0 .5vmin 0 #b8c8e4;cursor:pointer;border:0}
+.home svg{width:1.1em;height:1.1em;fill:#2b5aa8;flex:none}
+.home:active{transform:translateY(.4vmin)}
+footer{flex:none;background:#2b5aa8;height:clamp(10px,2.5vmin,22px)}
+main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:1.5vmin}
+.screen{display:none;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center}
+.screen.on{display:flex}
+h1{margin:0;font-size:clamp(24px,7vmin,60px);color:#1b3a8a}
+.emoji{font-size:clamp(50px,16vmin,130px);line-height:1}
+.big{border:0;border-radius:3vmin;background:#1fa653;color:#fff;font:inherit;font-weight:bold;font-size:clamp(26px,7.5vmin,64px);padding:2.4vmin 7vmin;box-shadow:0 1vmin 0 #137a3b;cursor:pointer;letter-spacing:.05em}
+.big:active{transform:translateY(.8vmin);box-shadow:0 .2vmin 0 #137a3b}
+.pulse{animation:pulse 1.4s infinite}@keyframes pulse{50%{transform:scale(1.06)}}
+/* square professional play button */
+#play{flex:none;width:min(30vmin,190px);height:min(30vmin,190px);border:0;border-radius:18%;background:linear-gradient(160deg,#3d6fe0,#1a3fb0);color:#fff;font:inherit;font-weight:bold;letter-spacing:.12em;font-size:min(4.6vmin,28px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6vmin;box-shadow:0 1vmin 0 #0f2a80,0 2vmin 3vmin rgba(15,42,128,.25);cursor:pointer}
+#play svg{width:50%;height:50%;fill:#fff}
+#play:active{transform:translateY(.8vmin);box-shadow:0 .2vmin 0 #0f2a80}
+#choices{display:flex;flex-wrap:wrap;gap:3vmin;justify-content:center;align-items:center}
+.opt{width:min(22vmin,140px);height:min(22vmin,140px);border:.7vmin solid #2b5aa8;background:#fff;color:#17365d;font:inherit;font-weight:bold;font-size:min(14vmin,88px);line-height:1;border-radius:12%;cursor:pointer;box-shadow:0 1vmin 0 #9db6dd;padding:0;display:flex;align-items:center;justify-content:center}
+.opt:active{transform:translateY(.8vmin);box-shadow:0 .2vmin 0 #9db6dd}
+.opt.good{background:#4cd964;border-color:#1f9a3c;color:#fff;animation:pulse .6s}
+.opt.bad{background:#ff7b7b;border-color:#c33;color:#fff}
+.stars{font-size:clamp(14px,4.5vmin,34px);white-space:nowrap;min-height:1.3em;line-height:1.3}
+#msg{font-size:clamp(20px,5.5vmin,40px);min-height:1.2em;line-height:1.2}
+.row{display:flex;gap:2vmin;flex-wrap:wrap;justify-content:center}
+.btn2{font:inherit;font-weight:bold;font-size:clamp(18px,4.5vmin,32px);background:#fff;color:#2b5aa8;border:0;border-radius:1.6vmin;padding:1.6vmin 3.5vmin;box-shadow:0 .8vmin 0 #b8c8e4;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.5em}
+.btn2 svg{width:1.1em;height:1.1em;fill:#2b5aa8}
+.btn2:active{transform:translateY(.6vmin)}
+@media (orientation:landscape) and (max-height:520px){#sGame{gap:1.5vmin}}
+</style></head><body>
+<div id="app">
+<header>
+ <button class="home" id="homeTop" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v9h6v-6h2v6h6v-9h3z"/></svg>Home</button>
+ <span>ABCD Capital Letters</span>
+</header>
+<main>
+ <section class="screen on" id="sStart">
+  <h1>ABCD Capital Letters</h1><div class="emoji">🔠</div>
+  <button class="big pulse" id="btnStart">▶ START</button>
+ </section>
+ <section class="screen" id="sGame">
+  <button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>PLAY</button>
+  <div id="choices"></div>
+  <div class="stars" id="stars"></div>
+  <div id="msg"></div>
+ </section>
+ <section class="screen" id="sEnd">
+  <h1>Well done!</h1><div class="stars" id="finalStars" style="font-size:clamp(28px,8vmin,60px)"></div>
+  <div class="row">
+   <button class="btn2" id="btnAgain">🔁 Play again</button>
+   <button class="btn2" id="homeEnd"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v9h6v-6h2v6h6v-9h3z"/></svg>Home</button>
+  </div>
+ </section>
+</main>
+<footer></footer></div>
+<script>
+/* ===== QUESTION BANK for this game (edit / add items here) ===== */
+const UP="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const NAMES={A:"ay",B:"bee",C:"see",D:"dee",E:"ee",F:"eff",G:"jee",H:"aitch",I:"eye",J:"jay",K:"kay",L:"el",M:"em",N:"en",O:"oh",P:"pee",Q:"cue",R:"are",S:"ess",T:"tee",U:"you",V:"vee",W:"double you",X:"ex",Y:"why",Z:"zee"};
+const nm=c=>NAMES[c.toUpperCase()];
+function make(){const a=rnd(UP);return{say:"Tap the "+nm(a),answer:a,pool:wrongFrom(UP,a,4)}}
+/* ===== Game engine ===== */
+const ROUNDS=10, CHOICES=2;
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const wrongFrom=(list,ans,n)=>list.filter(x=>x!==ans).sort(()=>Math.random()-.5).slice(0,n);
+let voice=null;
+function pickVoice(){const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,cb){if(!("speechSynthesis" in window)){cb&&setTimeout(cb,600);return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:"en-US";if(voice)u.voice=voice;u.rate=.8;u.pitch=1.1;
+ if(cb){u.onend=cb;u.onerror=cb}speechSynthesis.speak(u)}
+const $=id=>document.getElementById(id);
+let q,idx=0,score=0,tries=0,locked=false,gen=0;
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on")}
+function begin(){idx=0;score=0;const g=++gen;show("sGame");$("choices").innerHTML="";stars();say("Listen carefully, then tap the correct answer.",()=>{if(g===gen)nextQ()})}
+function nextQ(){
+ if(idx>=ROUNDS)return finish();
+ locked=false;tries=0;$("msg").textContent="";q=make();
+ const opts=[q.answer,...q.pool.slice(0,CHOICES-1)].sort(()=>Math.random()-.5);
+ const c=$("choices");c.innerHTML="";
+ opts.forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=()=>pick(b,o);c.appendChild(b)});
+ stars();say(q.say)}
+function stars(){$("stars").textContent="⭐".repeat(score)+"▫️".repeat(ROUNDS-score)}
+function pick(b,o){if(locked)return;const g=gen;
+ if(o===q.answer){locked=true;b.classList.add("good");if(!tries)score++;stars();$("msg").textContent="🎉";
+  say(rnd(["Great job!","Well done!","Super!","Excellent!","Correct!"]),()=>{if(g!==gen)return;idx++;setTimeout(()=>{if(g===gen)nextQ()},300)})}
+ else{tries++;b.classList.add("bad");setTimeout(()=>b.classList.remove("bad"),600);$("msg").textContent="🙂";say("Try again.",()=>{if(g===gen)say(q.say)})}}
+function finish(){show("sEnd");$("finalStars").textContent="⭐".repeat(score);
+ say("You got "+score+" stars out of "+ROUNDS+". "+(score>=9?"Wow! You are a star!":score>=6?"Very good!":"Good try! Let us play again."))}
+$("btnStart").onclick=begin;$("play").onclick=()=>q&&say(q.say);$("btnAgain").onclick=begin;
+function goHome(){gen++;q=null;if("speechSynthesis" in window)speechSynthesis.cancel();$("choices").innerHTML="";$("msg").textContent="";show("sStart")}
+$("homeTop").onclick=goHome;$("homeEnd").onclick=goHome;
+</script></body></html>
