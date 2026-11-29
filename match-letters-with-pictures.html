@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Match the Letter with the Picture | A for Apple ABC Game for Kids</title>
+<meta name="description" content="Free ABC matching game for kids. Drag a line to match each letter with its picture, A for Apple. Voice-guided, works on phone, tablet and PC.">
+<meta name="keywords" content="abc matching game, letter matching game for kids, a for apple, alphabet game for kids, match letters with pictures, learn alphabet with pictures, abc game for kindergarten, nursery learning game, phonics game, letter recognition, educational games for kids, drag and drop game for kids, voice based learning game, a to z for kids, preschool learning">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#2b5aa8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Match the Letter with the Picture | ABC Game for Kids">
+<meta property="og:description" content="Drag a line to match each letter with its picture. A for Apple, B for Ball! Free voice-guided alphabet game for Nursery, KG and Grade 1.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Match the Letter with the Picture - ABC Game for Kids","description":"An interactive alphabet matching game. Children drag a line from each letter to its picture (A for Apple, B for Ball). All instructions are spoken, so no reading is needed.","learningResourceType":"Educational game","educationalLevel":"Nursery, Kindergarten, Grade 1","teaches":"Alphabet letter recognition, letter-picture association, phonics","audience":{"@type":"EducationalAudience","educationalRole":"student"},"typicalAgeRange":"3-7","inLanguage":"en","isAccessibleForFree":true,"keywords":"abc game, alphabet matching game, a for apple, letter matching, kindergarten, nursery, phonics"}</script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;color:#17365d;touch-action:manipulation;background:#8fd3ff}
+#app{position:relative;height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(#7cc8ff 0%,#bfe7ff 55%,#fff6c9 100%)}
+/* ---- kids scene (pure CSS, no images) ---- */
+.scene{position:absolute;inset:0;pointer-events:none;z-index:0}
+.sun{position:absolute;top:9vmin;right:5vmin;width:15vmin;height:15vmin;border-radius:50%;background:radial-gradient(#fff7ae,#ffd43b);box-shadow:0 0 0 2vmin rgba(255,212,59,.3),0 0 0 4.5vmin rgba(255,212,59,.15)}
+.cloud{position:absolute;left:0;width:20vmin;height:6vmin;background:#fff;border-radius:6vmin;opacity:.95;animation:drift 50s linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud:before{width:9vmin;height:9vmin;left:3vmin;top:-4.5vmin}.cloud:after{width:7vmin;height:7vmin;left:9.5vmin;top:-3.2vmin}
+.c1{top:14vmin}.c2{top:30vmin;animation-delay:-20s;transform:scale(.7)}.c3{top:48vmin;animation-delay:-35s;transform:scale(.55)}
+@keyframes drift{from{margin-left:-30vmin}to{margin-left:110vw}}
+.hill{position:absolute;border-radius:50%}
+.h1{left:-15vw;bottom:-14vmin;width:75vw;height:34vmin;background:#79d957}
+.h2{right:-20vw;bottom:-18vmin;width:85vw;height:38vmin;background:#4cbf5a}
+.deco{position:absolute;font-size:8vmin;animation:float 4s ease-in-out infinite}
+.d1{left:3vw;bottom:5vmin}.d2{right:5vw;bottom:6vmin;animation-delay:-1.5s}.d3{left:44vw;bottom:3vmin;animation-delay:-2.5s}
+@keyframes float{50%{transform:translateY(-2vmin)}}
+/* ---- layout ---- */
+#ui{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:1.2vmin 2.5vmin;font-weight:bold;font-size:clamp(14px,3.8vmin,28px);color:#fff;text-shadow:0 .3vmin .6vmin rgba(0,60,120,.5);background:rgba(43,90,168,.75)}
+.home{display:inline-flex;align-items:center;gap:.5em;background:#fff;color:#2b5aa8;font:inherit;font-weight:bold;text-shadow:none;border:0;border-radius:1.2vmin;padding:.7vmin 2vmin;min-height:5.5vmin;box-shadow:0 .5vmin 0 #b8c8e4;cursor:pointer}
+.home svg,.btn2 svg{width:1.1em;height:1.1em;fill:#2b5aa8;flex:none}
+.home:active,.btn2:active{transform:translateY(.5vmin)}
+main{flex:1;min-height:0;display:flex}
+.screen{display:none;width:100%;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;text-align:center;padding:1vmin}
+.screen.on{display:flex}
+h1{margin:0;font-size:clamp(26px,8vmin,64px);color:#fff;text-shadow:0 .6vmin 0 #2b5aa8,0 1vmin 2vmin rgba(0,40,100,.4)}
+.big{border:0;border-radius:3vmin;background:#1fa653;color:#fff;font:inherit;font-weight:bold;font-size:clamp(26px,7.5vmin,64px);padding:2.4vmin 7vmin;box-shadow:0 1vmin 0 #137a3b;cursor:pointer;letter-spacing:.05em}
+.big:active{transform:translateY(.8vmin);box-shadow:0 .2vmin 0 #137a3b}
+.pulse{animation:pulse 1.4s infinite}@keyframes pulse{50%{transform:scale(1.06)}}
+.hero{display:flex;gap:2vmin;font-size:clamp(34px,11vmin,90px)}
+.hero span{animation:bounce 1.2s ease-in-out infinite}.hero span:nth-child(2){animation-delay:.15s}.hero span:nth-child(3){animation-delay:.3s}.hero span:nth-child(4){animation-delay:.45s}.hero span:nth-child(5){animation-delay:.6s}
+@keyframes bounce{50%{transform:translateY(-2.5vmin)}}
+/* ---- game ---- */
+#sGame{justify-content:flex-start;gap:0;padding:0}
+#dots{flex:none;display:flex;justify-content:space-between;align-items:center;font-weight:bold;color:#17365d;text-shadow:0 .2vmin 0 #fff;font-size:clamp(18px,5vmin,34px);padding:.5vh 5vw;width:min(100%,86vh);margin:0 auto}
+.paper{flex:1;min-height:0;width:max(min(100%,86vh),min(100%,380px));width:max(min(100%,86dvh),min(100%,380px));margin:1vh auto 1.5vh;position:relative}
+.board{position:absolute;inset:.5vh 3vw;display:grid;grid-template-rows:repeat(5,1fr);touch-action:none;z-index:2}
+.row{container-type:size;display:flex;align-items:center;justify-content:space-between;min-height:0}
+#lines{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff);position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.tile{height:90%;aspect-ratio:1;background:#fff;border:.7vmin solid #2b6fd6;border-radius:22%;font:inherit;font-weight:bold;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 .7vmin 0 rgba(43,90,168,.3);padding:0;line-height:1;color:#17365d;font-size:9vh;font-size:66cqh;flex:none}
+.tile.P{aspect-ratio:1.3;max-width:38%;font-size:9vh;font-size:62cqh;border-color:#ff8a3d;box-shadow:0 .7vmin 0 rgba(200,100,30,.3)}
+#hand{position:absolute;display:none;z-index:6;pointer-events:none;font-size:clamp(36px,9vmin,72px);line-height:1;transform:translate(-50%,-8%);filter:drop-shadow(0 .6vmin .6vmin rgba(0,0,0,.35));transition:transform .15s}
+#hand.press{transform:translate(-50%,-8%) scale(.82)}
+.tile .pic{width:84%;height:84%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.tile.ok{background:#e3f9e9;border-color:#25b36b}
+.tile.bad{animation:shake .4s}
+.dot{height:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;cursor:grab;flex:none;margin:0 .5vw}
+.dot i{width:56%;height:56%;border-radius:50%;background:#2b6fd6;border:.6vmin solid #fff;box-shadow:0 0 0 .6vmin #2b6fd6;transition:transform .12s}
+.dot.P i{background:#ff8a3d;box-shadow:0 0 0 .6vmin #ff8a3d}
+.dot.hot i,.dot.src i{transform:scale(1.5);background:#ffd000;box-shadow:0 0 0 .6vmin #e0a800}
+.dot.ok{cursor:default}.dot.ok i{background:#25b36b;box-shadow:0 0 0 .6vmin #25b36b;transform:none}
+.dot.bad i{background:#e53935;box-shadow:0 0 0 .6vmin #e53935}
+@keyframes shake{25%{transform:translateX(-1vmin)}75%{transform:translateX(1vmin)}}
+.stars{font-size:clamp(28px,8vmin,60px);white-space:nowrap;background:rgba(255,255,255,.8);border-radius:3vmin;padding:1vmin 3vmin;min-height:1.3em}
+.row2{display:flex;gap:2vmin;flex-wrap:wrap;justify-content:center}
+.btn2{font:inherit;font-weight:bold;font-size:clamp(18px,4.5vmin,32px);background:#fff;color:#2b5aa8;border:0;border-radius:1.6vmin;padding:1.6vmin 3.5vmin;box-shadow:0 .8vmin 0 #b8c8e4;cursor:pointer;display:inline-flex;align-items:center;gap:.5em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+</style></head><body>
+<div id="app">
+<div class="scene"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="hill h1"></div><div class="hill h2"></div><div class="deco d1">🌈</div><div class="deco d2">🦋</div><div class="deco d3">🎈</div></div>
+<div id="ui">
+<header>
+ <button class="home" id="homeTop" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v9h6v-6h2v6h6v-9h3z"/></svg>Home</button>
+ <span>Match the Letters</span>
+</header>
+<main>
+ <section class="screen on" id="sStart">
+  <h1>Match the Letters!</h1>
+  <div class="hero"><span>🍎</span><span>🐱</span><span>🐶</span><span>🐘</span><span>🦁</span></div>
+  <button class="big pulse" id="btnStart">▶ START</button>
+ </section>
+ <section class="screen" id="sGame">
+  <div id="dots"><span id="qn">1/10</span><span id="stt">⭐ 0</span><span id="tm">⏱ 0:00</span></div>
+  <div class="paper"><div class="board" id="board"></div><svg id="lines"><g id="perm"></g><g id="tmp"></g></svg><div id="hand">👆</div></div>
+  
+ </section>
+ <section class="screen" id="sEnd">
+  <h1>Well done!</h1><div class="stars" id="finalStars"></div><div class="stars" id="finalTime" style="font-size:clamp(22px,6vmin,44px)"></div>
+  <div class="row2"><button class="btn2" id="btnAgain">🔁 Play again</button>
+  <button class="btn2" id="homeEnd"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v9h6v-6h2v6h6v-9h3z"/></svg>Home</button></div>
+ </section>
+</main>
+</div></div>
+<section class="sr" aria-label="About this game">
+<h2>ABC Matching Game for Kids: Match the Letter with the Picture</h2>
+<p>This free alphabet game helps Nursery, Kindergarten and Grade 1 children learn letters. Each question shows five letters and five pictures. The child drags a line from a letter to the matching picture, for example A for Apple, B for Ball and C for Cat. A correct match turns the line green. A friendly voice explains every step, so children do not need to read. The game works on mobile, tablet and computer.</p>
+</section>
+<noscript>This ABC letter matching game for kids needs JavaScript. Please turn it on and reload the page.</noscript>
+<script>
+/* ===== QUESTION BANK: letter -> [word, picture]. Add or change items here ===== */
+const DATA={A:["apple","🍎"],B:["ball","⚽"],C:["cat","🐱"],D:["dog","🐶"],E:["elephant","🐘"],F:["fish","🐟"],G:["grapes","🍇"],H:["hat","🎩"],I:["ice cream","🍦"],J:["juice","🧃"],K:["kite","🪁"],L:["lion","🦁"],M:["monkey","🐵"],N:["notebook","📓"],O:["orange","🍊"],P:["pig","🐷"],Q:["queen","👸"],R:["rabbit","🐰"],S:["sun","☀️"],T:["tiger","🐯"],U:["umbrella","☂️"],V:["van","🚐"],W:["watch","⌚"],Y:["yo-yo","🪀"],Z:["zebra","🦓"]};
+const NAMES={A:"ay"}; const nm=l=>NAMES[l]||l;
+const ROUNDS=10, PAIRS=5, COLORS=["#ff4f8b","#f5a300","#25b36b","#3b82f6","#a855f7"];
+/* ===== voice ===== */
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let voice=null;
+function pickVoice(){const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,cb){if(!("speechSynthesis" in window)){cb&&setTimeout(cb,900);return}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:"en-US";if(voice)u.voice=voice;u.rate=.8;u.pitch=1.1;
+ if(cb){u.onend=cb;u.onerror=cb}speechSynthesis.speak(u)}
+/* ===== game ===== */
+const $=id=>document.getElementById(id);
+const INSTR="Match each letter with its picture. Watch my hand. Touch a dot, and drag a line to the matching dot.";
+let gen=0,round=0,perfect=0,mistakes=0,matches=[],locked=true,results=[],drag=null;
+const SVGNS="http://www.w3.org/2000/svg";
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on")}
+let t0=0,tmr=null;
+const fmt=x=>Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
+function tick(){const x=t0?Math.floor((Date.now()-t0)/1000):0;$("tm").textContent="⏱ "+fmt(x);return x}
+function dots(){$("qn").textContent=Math.min(round+1,ROUNDS)+"/"+ROUNDS;$("stt").textContent="⭐ "+perfect}
+function stopTimer(){if(tmr){clearInterval(tmr);tmr=null}}
+function startTimer(){stopTimer();t0=Date.now();tick();tmr=setInterval(tick,1000)}
+function hideHand(){$("hand").style.display="none"}
+function clearBoard(){hideHand();$("board").innerHTML="";$("perm").innerHTML="";$("tmp").innerHTML=""}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function place(h,p){h.style.left=p[0]+"px";h.style.top=p[1]+"px"}
+async function demo(g){
+ const svg=$("lines"),h=$("hand");
+ for(const row of [0,1]){
+  if(g!==gen)return;
+  const src=$("board").children[row].querySelector(".dot.L"),dst=$("board").querySelector('.dot.P[data-l="'+src.dataset.l+'"]');
+  const a=ctr(src,svg),b=ctr(dst,svg),ln=mkLine($("tmp"),"#2b6fd6");setLine(ln,a,a);
+  h.style.display="block";place(h,a);h.classList.add("press");src.classList.add("src");
+  await sleep(500);if(g!==gen)return;
+  const st=performance.now();
+  await new Promise(res=>{const step=now=>{if(g!==gen)return res();const k=Math.min(1,(now-st)/1500),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,pt=[a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e];setLine(ln,a,pt);place(h,pt);k<1?requestAnimationFrame(step):res()};requestAnimationFrame(step)});
+  if(g!==gen)return;
+  src.classList.remove("src");h.classList.remove("press");ln.setAttribute("stroke","#1fa653");
+  [src,dst].forEach(x=>{x.classList.add("ok");x.closest(".row").querySelector(".tile."+x.dataset.s).classList.add("ok")});
+  await sleep(700)}
+ hideHand()}
+function begin(){const g=++gen;round=0;perfect=0;results=[];show("sGame");clearBoard();dots();locked=true;stopTimer();t0=0;tick();
+ newRound(true,true);
+ const spoke=new Promise(r=>say("Let us play. "+INSTR,r));
+ Promise.all([spoke,sleep(900).then(()=>demo(g))]).then(()=>{if(g===gen){startTimer();newRound(true)}})}const SHORT="Match the letter with the correct picture.";
+function newRound(first,demo){
+ if(round>=ROUNDS)return finish();
+ const g=gen;mistakes=0;matches=[];locked=true;drag=null;dots();clearBoard();
+ const ls=shuffle(Object.keys(DATA)).slice(0,PAIRS).sort();
+ let ps=shuffle(ls);while(ps.every((l,i)=>l===ls[i]))ps=shuffle(ls);
+ const el=(tag,cls,l,txt,label)=>{const e=document.createElement(tag);e.className=cls;e.dataset.l=l;if(txt)e.textContent=txt;if(label)e.setAttribute("aria-label",label);return e};
+ const side=(l,t)=>{const tile=el("button","tile "+t,l,t==="L"?l:DATA[l][1],t==="L"?l:DATA[l][0]);tile.dataset.t=t;if(t==="P")usePic(l,tile);tile.onclick=()=>{if(!locked)say(t==="L"?nm(l):DATA[l][0])};
+  const dot=el("div","dot "+t,l);dot.dataset.s=t;dot.appendChild(document.createElement("i"));return[tile,dot]};
+ ls.forEach((l,i)=>{const row=document.createElement("div");row.className="row";
+  const [lt,ld]=side(l,"L"),[pt,pd]=side(ps[i],"P"),sp=document.createElement("div");sp.style.flex="1";
+  row.append(lt,ld,sp,pd,pt);$("board").appendChild(row)});
+ if(demo)return;if(first)locked=false;else say(SHORT,()=>{if(g===gen)locked=false})}
+/* ----- your own pictures: put files in an "images" folder next to this file, named by the word (apple.png, ice-cream.jpg ...) ----- */
+const picCache={};
+function usePic(l,tile){const c=picCache[l];if(c===false)return;
+ const w=DATA[l][0].replace(/\s+/g,"-"),urls=c?[c]:DATA[l][2]?[DATA[l][2]]:["png","jpg","jpeg","webp","gif"].map(x=>"images/"+w+"."+x);let i=0;
+ const next=()=>{if(i>=urls.length){picCache[l]=false;return}const im=new Image();
+  im.onload=()=>{picCache[l]=urls[i];im.className="pic";im.draggable=false;tile.textContent="";tile.appendChild(im)};
+  im.onerror=()=>{i++;next()};im.src=urls[i]};next()}
+/* ----- dragging a line from dot to dot ----- */
+function ctr(d,svg){const r=d.querySelector("i").getBoundingClientRect(),o=svg.getBoundingClientRect();return[r.left+r.width/2-o.left,r.top+r.height/2-o.top]}
+function mkLine(g,color){const l=document.createElementNS(SVGNS,"line");l.setAttribute("stroke",color);l.setAttribute("stroke-width",Math.max(6,Math.min(14,innerHeight/60)));l.setAttribute("stroke-linecap","round");g.appendChild(l);return l}
+function setLine(l,a,b){l.setAttribute("x1",a[0]);l.setAttribute("y1",a[1]);l.setAttribute("x2",b[0]);l.setAttribute("y2",b[1])}
+function pointer(e){const o=$("lines").getBoundingClientRect();return[e.clientX-o.left,e.clientY-o.top]}
+function targetDot(e,src){const h=document.elementFromPoint(e.clientX,e.clientY);if(!h)return null;
+ const x=h.closest(".dot,.tile");if(!x)return null;const row=x.closest(".row");if(!row)return null;
+ const t=x.classList.contains("dot")?x.dataset.s:x.dataset.t;if(t===src.dataset.s)return null;
+ const d=row.querySelector('.dot[data-s="'+t+'"]');return d&&!d.classList.contains("ok")?d:null}
+function redrawPerm(){const svg=$("lines"),g=$("perm");g.innerHTML="";matches.forEach(m=>setLine(mkLine(g,"#1fa653"),ctr(m[0],svg),ctr(m[1],svg)))}
+const bd=$("board");
+bd.addEventListener("pointerdown",e=>{
+ if(locked||drag)return;const d=e.target.closest(".dot");if(!d||d.classList.contains("ok"))return;
+ e.preventDefault();try{bd.setPointerCapture(e.pointerId)}catch(_){}
+ say(d.dataset.s==="L"?nm(d.dataset.l):DATA[d.dataset.l][0]);
+ d.classList.add("src");const ln=mkLine($("tmp"),"#2b6fd6");const a=ctr(d,$("lines"));setLine(ln,a,pointer(e));drag={d,ln,a,hot:null,id:e.pointerId}});
+bd.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;
+ setLine(drag.ln,drag.a,pointer(e));const t=targetDot(e,drag.d);
+ if(drag.hot&&drag.hot!==t)drag.hot.classList.remove("hot");if(t)t.classList.add("hot");drag.hot=t});
+function endDrag(e){if(!drag||e.pointerId!==drag.id)return;
+ const {d,ln,hot}=drag;drag=null;d.classList.remove("src");if(hot)hot.classList.remove("hot");
+ const t=e.type==="pointerup"?targetDot(e,d):null;const g=gen;
+ if(!t){ln.remove();return}
+ setLine(ln,ctr(d,$("lines")),ctr(t,$("lines")));
+ if(t.dataset.l===d.dataset.l){
+  ln.remove();[d,t].forEach(x=>{x.classList.add("ok");x.closest(".row").querySelector(".tile."+x.dataset.s).classList.add("ok")});
+  matches.push([d,t]);redrawPerm();
+  const line=nm(d.dataset.l)+" is for "+DATA[d.dataset.l][0]+".";
+  if(matches.length===PAIRS){locked=true;results[round]=mistakes===0;if(mistakes===0)perfect++;dots();
+   say(line+" "+rnd(["Great job!","Well done!","Super!","Excellent!"]),()=>{if(g!==gen)return;round++;setTimeout(()=>{if(g===gen)newRound()},400)})}
+  else say(line)
+ }else{
+  mistakes++;ln.setAttribute("stroke","#e53935");[d,t].forEach(x=>x.classList.add("bad"));
+  say("Try again.");
+  setTimeout(()=>{ln.remove();[d,t].forEach(x=>x.classList.remove("bad"))},900)}}
+bd.addEventListener("pointerup",endDrag);bd.addEventListener("pointercancel",endDrag);
+bd.addEventListener("contextmenu",e=>e.preventDefault());
+function finish(){stopTimer();const x=tick();show("sEnd");$("finalStars").textContent="⭐".repeat(perfect)||"🙂";$("finalTime").textContent="⏱ "+fmt(x);
+ say("You finished! You got "+perfect+" stars out of "+ROUNDS+". "+(perfect>=9?"Wow! You are a star!":perfect>=6?"Very good!":"Good try! Let us play again.")+" You took "+Math.floor(x/60)+" minutes and "+x%60+" seconds.")}
+function goHome(){stopTimer();gen++;locked=true;drag=null;if("speechSynthesis" in window)speechSynthesis.cancel();clearBoard();show("sStart")}
+$("btnStart").onclick=begin;$("btnAgain").onclick=begin;$("homeTop").onclick=goHome;$("homeEnd").onclick=goHome;
+addEventListener("resize",()=>setTimeout(redrawPerm,100));addEventListener("orientationchange",()=>setTimeout(redrawPerm,400));
+</script></body></html>
