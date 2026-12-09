@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shape Counting Party</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+:root{--ink:#2b2350;--panel:#ffffffee;--acc:#6c4cff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#f3eeff;--panel:#2a2347f2;--acc:#a98bff}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+body{background:radial-gradient(circle at 12% 18%,#ff8ad4 0,#ff8ad400 38%),radial-gradient(circle at 90% 80%,#3de0d0 0,#3de0d000 40%),linear-gradient(160deg,#4a35e8,#7b4ff0 55%,#a65cf2)}
+#app{height:100dvh;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;padding:6px 10px 10px;gap:6px}
+header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(18px,3.6vw,28px);font-weight:800;flex:1;white-space:nowrap;text-shadow:0 2px 0 #0004}
+.pill{background:#ffffff30;border:2px solid #ffffff55;border-radius:99px;padding:0 12px;line-height:32px;font-weight:800;font-size:clamp(13px,2.8vw,18px);white-space:nowrap}
+.wide{width:auto!important;padding:0 14px!important;font:inherit;font-weight:800;font-size:16px;color:#2b2350}
+.sm{width:42px;height:38px;border:0;border-radius:99px;background:#fff;font-size:20px;cursor:pointer;padding:0;box-shadow:0 3px 0 #0003}
+#pb{height:10px;border-radius:99px;background:#ffffff40;overflow:hidden}#pb i{display:block;height:100%;width:0;background:#ffe45e;transition:width .4s}
+main{flex:1;min-height:0;display:grid;gap:10px;grid-template-columns:1.35fr 1fr;grid-template-rows:auto 1fr auto;grid-template-areas:"q q" "scene tiles" "scene ans"}
+#q{grid-area:q;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#2457d6;border-radius:99px;padding:6px 16px;font-weight:800;font-size:clamp(17px,3.8vw,32px);box-shadow:0 5px 0 #0003;text-align:center}
+#q svg{width:1.5em;height:1.5em;flex:none}
+#rep{width:40px;height:40px;border:0;border-radius:50%;background:#2457d6;color:#fff;font-size:20px;cursor:pointer;flex:none;padding:0}
+#scene{grid-area:scene;min-height:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;padding:12px;border-radius:28px;border:6px solid #fff;background-color:#fbfbff;background-image:linear-gradient(#e6eaff 1px,transparent 1px),linear-gradient(90deg,#e6eaff 1px,transparent 1px);background-size:28px 28px;box-shadow:0 8px 0 #3b25b0,inset 0 0 30px #6c4cff22}
+.sh{position:relative;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;cursor:pointer;transform:rotate(var(--r))}
+.sh svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 3px #0003);animation:bob 3s ease-in-out infinite}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.sh.hl svg{animation:jump .45s}
+@keyframes jump{40%{transform:scale(1.3) translateY(-10px)}}
+.sh.no svg{animation:wig .5s}
+@keyframes wig{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.sh b{position:absolute;right:-2px;top:-4px;min-width:24px;height:24px;border-radius:99px;background:#2457d6;color:#fff;font-size:14px;line-height:24px;text-align:center;padding:0 5px;border:2px solid #fff}
+#tiles{grid-area:tiles;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(5px,1.2vw,10px);align-content:center}
+.tile{aspect-ratio:1;border:0;border-radius:18%;font:inherit;font-weight:800;font-size:clamp(22px,4.6vw,40px);color:#fff;text-shadow:0 2px 0 #0005;cursor:grab;touch-action:none;box-shadow:inset 0 -6px 0 #0003,0 4px 0 #0004;transition:transform .12s}
+.tile.sel{outline:5px solid #ffe45e;transform:scale(1.08)}
+.tile.hint{animation:hint .6s infinite alternate}
+@keyframes hint{to{transform:scale(1.15);box-shadow:0 0 0 5px #fff,0 0 0 9px #ffe45e}}
+.tile.ghost{position:fixed;z-index:30;width:84px;height:84px;pointer-events:none;transform:translate(-50%,-50%) scale(1.15) rotate(-5deg);box-shadow:0 10px 20px #0005}
+#ans{grid-area:ans;display:flex;align-items:center;justify-content:center;gap:14px}
+#slot{width:clamp(70px,11vw,100px);height:clamp(70px,11vw,100px);border-radius:16px;border:6px solid transparent;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(#ef4b4b,#ffb347,#ffe45e,#5ccf6a,#4aa3ff,#b685ff,#ef4b4b) border-box;display:grid;place-items:center;flex:none}
+#slot.over{transform:scale(1.12)}#slot.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+#slot .tile{width:100%;height:100%;box-shadow:none;cursor:pointer;border-radius:10px;font-size:clamp(30px,6vw,52px)}
+#hint{font-weight:800;font-size:clamp(14px,3vw,20px);text-align:left;line-height:1.2;text-shadow:0 2px 0 #0004}
+#sub{font:inherit;font-weight:800;font-size:clamp(20px,4.4vw,30px);border:0;border-radius:99px;padding:8px 28px;background:linear-gradient(#5be07a,#20a54a);color:#fff;cursor:pointer;box-shadow:0 5px 0 #0004;text-shadow:0 2px 0 #0003}
+#sub:disabled{opacity:.45;cursor:default}
+.conf{position:fixed;top:-30px;z-index:40;font-size:28px;pointer-events:none;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+#ov{position:fixed;inset:0;z-index:50;background:#140a3acc;display:flex;align-items:center;justify-content:center;padding:16px}
+#ov.hide{display:none}
+#ov>div{background:var(--panel);color:var(--ink);border-radius:26px;padding:20px 24px;text-align:center;max-width:470px;width:100%}
+#ov h2{margin:0;font-size:clamp(28px,7vw,38px)}#ov p{margin:6px 0 10px;font-size:18px}
+.go{display:block;width:100%;font:inherit;font-weight:800;font-size:21px;border:0;border-radius:18px;padding:9px 14px;margin:8px 0;background:var(--acc);color:#fff;cursor:pointer;box-shadow:0 4px 0 #0003}
+.go small{display:block;font-size:14px;font-weight:600;opacity:.9}
+.back{display:block;margin-top:8px;color:var(--acc);font-weight:800;text-decoration:none}
+button:focus-visible{outline:4px solid #ffe45e;outline-offset:2px}
+@media (orientation:portrait){
+ main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"q" "scene" "ans" "tiles"}
+ .tile{font-size:clamp(20px,6.4vw,34px)}
+}
+@media (max-width:560px){h1{display:none}}
+@media (prefers-reduced-motion:reduce){.sh,.sh svg,.tile.hint{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header>
+  <h1>🔷 Shape Counting Party</h1>
+  <span class="pill" id="lv"></span><span class="pill" id="qc"></span><span class="pill" id="stars">⭐ 0</span>
+  <button class="sm wide" id="home" aria-label="Back">← Back</button>
+  <button class="sm wide" id="quit" aria-label="Quit this level">✖ Quit</button>
+  <button class="sm" id="vox" aria-label="Voice on or off">🗣️</button>
+ </header>
+ <div id="pb"><i></i></div>
+ <main>
+  <div id="q"></div><div id="scene"></div><div id="tiles"></div>
+  <div id="ans"><div id="slot"></div><span id="hint">Tap the right number<br>or drag it here</span></div>
+ </main>
+</div>
+<div id="ov"><div id="ovc"></div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},R=Math.random;
+var COLS={red:["#ff7b7b","#d62839"],blue:["#6cb7ff","#1f62c9"],green:["#7ee08a","#25963c"],orange:["#ffc266","#e87a14"],purple:["#c79bff","#7b3fd6"],pink:["#ff9fd6","#d63b9b"],teal:["#58e6dc","#16968f"],yellow:["#fff07a","#e0ac00"]},CN=Object.keys(COLS);
+document.body.insertAdjacentHTML("afterbegin",'<svg width="0" height="0" style="position:absolute"><defs>'+CN.map(function(c){return'<linearGradient id="g-'+c+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+COLS[c][0]+'"/><stop offset="1" stop-color="'+COLS[c][1]+'"/></linearGradient>'}).join("")+'</defs></svg>');
+var SH={square:'<rect x="10" y="10" width="80" height="80" rx="16"/>',circle:'<circle cx="50" cy="50" r="42"/>',triangle:'<path d="M50 12 L90 84 L10 84 Z" stroke-linejoin="round"/>',
+ star:'<polygon points="50,5 62,37 96,38 69,59 79,92 50,73 21,92 31,59 4,38 38,37" stroke-linejoin="round"/>',heart:'<path d="M50 88 C10 58 6 30 26 18 C40 10 50 20 50 28 C50 20 60 10 74 18 C94 30 90 58 50 88Z"/>'};
+var TY=Object.keys(SH),PL={square:"squares",circle:"circles",triangle:"triangles",star:"stars",heart:"hearts"};
+function svg(t,c){return'<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="url(#g-'+c+')" stroke="'+COLS[c][1]+'" stroke-width="4">'+SH[t]+'</g><ellipse cx="34" cy="30" rx="13" ry="7" fill="#fff" opacity=".45" transform="rotate(-30 34 30)"/></svg>'}
+var TC=["#ef4b4b","#f08a24","#e0ac00","#2fa84f","#1f8fd6","#7b52e0","#d63b9b","#16a39b","#e0503a","#4a6bdc"];
+var LV=[{lo:1,hi:10,n:10,name:"Count 1 to 10"},{lo:11,hi:20,n:10,name:"Count 11 to 20"},{lo:1,hi:20,n:20,name:"Challenge"}];
+var level=0,q,qn=0,stars=0,tries=0,busy=false,tapN=0,sel=null,nums=[],lastT="",vOn=true,voice=null,AC,sid=0,t0=0,lastNo=0;
+function tt(fn,ms){var m=sid;return setTimeout(function(){if(m===sid)fn()},ms)}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(R()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function pickc(not){var c;do{c=CN[Math.floor(R()*CN.length)]}while(c===not);return c}
+/* sound + voice */
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tone(f,t,d,ty,v,sl){var c=ac();if(!c)return;var o=c.createOscillator(),g=c.createGain(),s=c.currentTime+t;o.type=ty||"sine";o.frequency.setValueAtTime(f,s);if(sl)o.frequency.exponentialRampToValueAtTime(sl,s+d);g.gain.setValueAtTime(v||.2,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+d+.03)}
+var SF={pick:function(){tone(600,0,.08,"sine",.15,900)},tick:function(i){tone(440*Math.pow(1.0595,i%13*2),0,.1,"triangle",.18)},
+ ok:function(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.09,.28,"triangle",.25)})},
+ bad:function(){tone(300,0,.2,"sawtooth",.12,200);tone(220,.2,.3,"sawtooth",.12,140)},
+ win:function(){[523,659,784,1047,784,1047,1319,1568].forEach(function(f,i){tone(f,i*.13,.3,"triangle",.22)})}};
+function pickV(){var v=speechSynthesis.getVoices().filter(function(x){return/^en/i.test(x.lang)}),b=-1;v.forEach(function(x){var n=x.name,s=0;if(/natural|neural|online/i.test(n))s+=6;if(/aria|jenny|samantha|google uk english female|zira|karen|moira|serena|female|libby|sonia/i.test(n))s+=4;if(/google/i.test(n))s+=2;if(/en-(US|GB|AU)/i.test(x.lang))s+=1;if(s>b){b=s;voice=x}})}
+if(window.speechSynthesis){pickV();speechSynthesis.onvoiceschanged=pickV}
+function say(t,after){var fin=false,m=sid,once=function(){if(!fin){fin=true;if(after&&m===sid)after()}};if(!vOn||!window.speechSynthesis){if(after)setTimeout(once,700);return}
+ setTimeout(once,8000);try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.rate=.92;u.pitch=1.15;u.onend=once;speechSynthesis.speak(u)}catch(e){once()}}
+$("vox").onclick=function(){vOn=!vOn;this.style.opacity=vOn?1:.45;if(!vOn&&window.speechSynthesis)speechSynthesis.cancel()};
+/* tiles + answer */
+function setup(){var h="";for(var n=LV[level].lo;n<=LV[level].hi;n++)h+='<button class="tile" data-n="'+n+'" style="background:'+TC[n%10]+'">'+n+'</button>';$("tiles").innerHTML=h}
+function setSel(n){sel=n;[].forEach.call($("tiles").children,function(b){b.classList.toggle("sel",+b.dataset.n===n)});var b=$("tiles").querySelector('[data-n="'+n+'"]'),c=b.cloneNode(true);c.className="tile";c.style.opacity=1;$("slot").innerHTML="";$("slot").appendChild(c);SF.pick()}
+function clearSel(){sel=null;$("slot").innerHTML="";[].forEach.call($("tiles").children,function(b){b.classList.remove("sel")})}
+var drag=null;
+function over(e){var r=$("slot").getBoundingClientRect(),p=30;return e.clientX>r.left-p&&e.clientX<r.right+p&&e.clientY>r.top-p&&e.clientY<r.bottom+p}
+$("tiles").addEventListener("pointerdown",function(e){var b=e.target.closest(".tile");if(!b||busy)return;ac();drag={b:b,x:e.clientX,y:e.clientY,g:null};try{b.setPointerCapture(e.pointerId)}catch(_){}});
+$("tiles").addEventListener("pointermove",function(e){if(!drag)return;var d=drag;if(!d.g&&Math.hypot(e.clientX-d.x,e.clientY-d.y)>8){d.g=d.b.cloneNode(true);d.g.classList.add("ghost");document.body.appendChild(d.g);d.b.style.opacity=.35}
+ if(d.g){d.g.style.left=e.clientX+"px";d.g.style.top=e.clientY+"px";$("slot").classList.toggle("over",over(e))}});
+function endDrag(e,c){if(!drag)return;var d=drag;drag=null;d.b.style.opacity=1;$("slot").classList.remove("over");if(d.g)d.g.remove();if(!c&&(!d.g||over(e)))answer(+d.b.dataset.n)}
+$("tiles").addEventListener("pointerup",function(e){endDrag(e)});$("tiles").addEventListener("pointercancel",function(e){endDrag(e,1)});
+$("slot").addEventListener("click",function(){if(!busy)clearSel()});
+/* questions */
+function make(){var n=nums[qn],t,c,items=[],i;do{t=TY[Math.floor(R()*TY.length)]}while(t===lastT);lastT=t;c=CN[Math.floor(R()*CN.length)];
+ for(i=0;i<n;i++)items.push({t:t,c:c,tg:1});
+ if(level===2){var ot;do{ot=TY[Math.floor(R()*TY.length)]}while(ot===t);for(i=0,k=2+Math.floor(R()*3);i<k;i++)items.push({t:ot,c:pickc(c),tg:0});for(i=0,k=1+Math.floor(R()*3);i<k;i++)items.push({t:t,c:pickc(c),tg:0})}
+ shuffle(items);var ph=level===2?c+" "+PL[t]:PL[t],k;
+ return{n:n,t:t,c:c,items:items,ph:ph,speech:level===2?"Count only the "+ph+". How many "+ph+" are there? Tap the right number.":"How many "+PL[t]+" are there? Count them, then tap the right number."}}
+function render(){var sc=$("scene");sc.innerHTML="";tapN=0;var m=q.items.length,w=sc.clientWidth-24,h=sc.clientHeight-24,s=Math.max(30,Math.floor(Math.min(150,Math.sqrt(w*h/(m*1.7)))));sc.style.gap=Math.round(s*.1)+"px";
+ q.items.forEach(function(it,i){var d=document.createElement("div");d.className="sh"+(it.tg?" tg":"");d.style.width=d.style.height=s+"px";d.style.setProperty("--r",(R()*12-6).toFixed(1)+"deg");d.style.animationDelay=Math.min(i*45,1200)+"ms";d.innerHTML=svg(it.t,it.c);d.firstChild.style.animationDelay=(R()*2).toFixed(2)+"s";d._it=it;d.addEventListener("click",tapShape);sc.appendChild(d)});
+ $("q").innerHTML='<button id="rep" aria-label="Hear the question again">🔊</button><span>How many</span>'+svg(q.t,q.c)+'<span>'+q.ph+' are there?</span>';$("rep").onclick=function(){say(q.speech)}}
+function tapShape(e){if(busy)return;var d=e.currentTarget,it=d._it;ac();
+ if(!it.tg){d.classList.remove("no");void d.offsetWidth;d.classList.add("no");SF.bad();if(Date.now()-lastNo>4000){lastNo=Date.now();say("That is a "+it.c+" "+it.t+". We are counting "+q.ph+".")}return}
+ if(d.querySelector("b"))return;tapN++;var b=document.createElement("b");b.textContent=tapN;d.appendChild(b);d.classList.remove("hl");void d.offsetWidth;d.classList.add("hl");SF.tick(tapN);
+ if(vOn&&window.speechSynthesis){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(tapN));if(voice)u.voice=voice;u.rate=1;u.pitch=1.2;speechSynthesis.speak(u)}catch(_){}}}
+function hud(){$("lv").textContent="Level "+(level+1)+" · "+LV[level].name;$("qc").textContent=Math.min(qn+1,LV[level].n)+" / "+LV[level].n;$("stars").textContent="⭐ "+stars;document.querySelector("#pb i").style.width=qn/LV[level].n*100+"%"}
+function next(){if(qn>=LV[level].n){finish();return}q=make();tries=0;busy=false;clearSel();render();hud();tt(function(){say(q.speech)},700)}
+function countAll(cb){var fr=[].slice.call($("scene").querySelectorAll(".tg")),st=Math.max(60,Math.min(300,3200/fr.length)),k=0;fr.forEach(function(d,i){tt(function(){var o=d.querySelector("b");if(o)o.remove();var b=document.createElement("b");b.textContent=i+1;d.appendChild(b);d.classList.remove("hl");void d.offsetWidth;d.classList.add("hl");SF.tick(i+1)},i*st)});tt(cb,fr.length*st+300)}
+function confetti(){var e=["⭐","🎉","🔷","🔺","❤️","✨","🟡"];for(var i=0;i<26;i++){var s=document.createElement("span");s.className="conf";s.textContent=e[i%e.length];s.style.left=R()*100+"vw";s.style.animationDelay=R()*.6+"s";document.body.appendChild(s);setTimeout(function(x){x.remove()},3200,s)}}
+function answer(n){if(busy)return;busy=true;var slot=$("slot");setSel(n);
+ if(n===q.n){SF.ok();confetti();if(tries===0)stars++;qn++;hud();countAll(function(){});tt(function(){say("Yes! There are "+n+" "+q.ph+". "+["Great job!","Well done!","You are a star!","Fantastic!"][qn%4],function(){tt(next,500)})},500)}
+ else{SF.bad();slot.classList.add("shake");tries++;tt(function(){slot.classList.remove("shake");clearSel()},700);
+  if(tries<2){say("Not quite. Let us count together.",function(){countAll(function(){busy=false;say("Try again!")})})}
+  else{say("Let us count together. The answer is "+q.n+".");countAll(function(){var b=$("tiles").querySelector('[data-n="'+q.n+'"]');b.classList.add("hint");setSel(q.n);qn++;hud();tt(function(){b.classList.remove("hint");next()},2200)})}}}
+/* results, menu, navigation */
+function tm(s){var m=Math.floor(s/60);return(m?m+" min ":"")+s%60+" sec"}
+function tw(s){var m=Math.floor(s/60),r=s%60;return(m?m+(m>1?" minutes ":" minute "):"")+r+(r===1?" second":" seconds")}
+function bGet(l){try{return JSON.parse(localStorage.getItem("sq"+l))}catch(e){return null}}
+function bSet(l,sc,sec){try{var b=bGet(l);if(!b||sc>b.s||(sc===b.s&&sec<b.t))localStorage.setItem("sq"+l,JSON.stringify({s:sc,t:sec}))}catch(e){}}
+var BACK="<a class='back' href='https://kidsfunanlearn.blogspot.com/p/maths-learning-games.html' target='_top'>← Back to all games</a>";
+function finish(quit){sid++;var T=LV[level].n,sec=Math.round((Date.now()-t0)/1000),b;if(!quit)bSet(level,stars,sec);b=bGet(level);SF.win();if(!quit)confetti();
+ var pc=stars/T,m=quit?"🚪 Level stopped":pc>=.9?"🏆 Shape Champion!":pc>=.6?"🥈 Super Counter!":"🌟 Good Try!";
+ $("ovc").innerHTML="<h2>"+m+"</h2><p>⭐ Score: <b>"+stars+" / "+T+"</b>"+(quit?" ("+qn+" answered)":"")+"<br>⏱️ Time: <b>"+tm(sec)+"</b>"+(b&&!quit?"<br><small>Best: "+b.s+"/"+T+" in "+tm(b.t)+"</small>":"")+"</p>"+
+  (level<2?"<button class='go' data-l='"+(level+1)+"'>Next: Level "+(level+2)+" ("+LV[level+1].name+")</button>":"")+"<button class='go' data-l='"+level+"'>Play Level "+(level+1)+" again</button><button class='go' id='menu'>🏠 All levels</button>"+BACK;
+ $("ov").classList.remove("hide");$("menu").onclick=menu;
+ say((quit?"Level stopped. ":"Level complete! ")+"Your score is "+stars+" out of "+T+". Your time is "+tw(sec)+".")}
+function bt(l){var b=bGet(l);return b?" · Best "+b.s+"/"+LV[l].n+", "+tm(b.t):""}
+function menu(){$("ovc").innerHTML="<h2>🔷 Shape Counting Party</h2><p>Count the shapes, then tap the right number. Tap a shape to count it!</p>"+
+ "<button class='go' data-l='0'>🟥 Level 1<small>Count 1 to 10 · 10 questions"+bt(0)+"</small></button><button class='go' data-l='1'>⭐ Level 2<small>Count 11 to 20 · 10 questions"+bt(1)+"</small></button><button class='go' data-l='2'>🚀 Level 3 Challenge<small>Find the right colour and shape · 20 questions"+bt(2)+"</small></button>"+BACK;$("ov").classList.remove("hide")}
+$("ovc").addEventListener("click",function(e){var b=e.target.closest("[data-l]");if(!b)return;ac();sid++;level=+b.dataset.l;$("ov").classList.add("hide");stars=0;qn=0;lastT="";t0=Date.now();
+ nums=[];for(var n=LV[level].lo;n<=LV[level].hi;n++)nums.push(n);shuffle(nums);setup();hud();next()});
+$("home").onclick=function(){if(!$("ov").classList.contains("hide")){window.open("https://kidsfunanlearn.blogspot.com/p/maths-learning-games.html","_top");return}sid++;if(window.speechSynthesis)speechSynthesis.cancel();menu()};
+$("quit").onclick=function(){if(!$("ov").classList.contains("hide"))return;sid++;if(window.speechSynthesis)speechSynthesis.cancel();finish(true)};
+window.addEventListener("resize",function(){if(q&&$("ov").classList.contains("hide")&&!busy){var keep=tapN;render();tapN=0}});
+menu();
+})();
+</script>
+</body>
+</html>
