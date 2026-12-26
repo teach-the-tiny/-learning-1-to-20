@@ -49,6 +49,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 @keyframes bob{50%{transform:translateY(-5px)}}@keyframes pop{from{transform:scale(.5)}}@keyframes pulse{to{transform:scale(1.1);background:#ffe27a}}@keyframes beat{50%{transform:scale(1.07)}}@keyframes hop{50%{transform:translateY(-18px)}}
 @keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}@keyframes fall{to{transform:translateY(110vh) rotate(600deg)}}
 @media (orientation:landscape) and (max-height:560px){:root{--u:min(9vw,15vh,60px)}#stage{flex-direction:row;flex-wrap:wrap;align-content:center}}
+@media (max-width:600px){#cd{width:100%;flex-wrap:nowrap;gap:6px}#cd>.card:not(.sc){flex:1 1 0;min-width:0;max-width:none;justify-content:center;text-align:center;padding-left:5px;padding-right:5px;font-size:clamp(12px,calc(var(--u)*.42),20px);white-space:normal}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
